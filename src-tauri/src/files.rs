@@ -514,12 +514,20 @@ fn push_blocking(app: &AppHandle, req: PushRequest) -> Result<FileOpOutcome, Use
             outcome.conflicts.push(local.clone());
             continue;
         }
+        // 文件直接推到完整目标路径，不让 adb 自己根据本地文件名拼接：Windows 版 adb 在
+        // 本地路径含中文等非 ASCII 字符时，取文件名会得到 "."，目标变成 `目录/.` 而报 Is a directory。
+        // 文件夹仍沿用“推到目录下”的方式，由 adb 在目标目录里创建同名子目录。
+        let remote = if Path::new(local).is_dir() {
+            dir_arg(&dest)
+        } else {
+            join_path(&dest, name)
+        };
         let args = vec![
             "-s".to_string(),
             conn.clone(),
             "push".to_string(),
             local.clone(),
-            dir_arg(&dest),
+            remote,
         ];
         let res = run_adb(&dir, &args, None, Some(req.device_id.as_str()));
         if was_canceled(&req.device_id) {
