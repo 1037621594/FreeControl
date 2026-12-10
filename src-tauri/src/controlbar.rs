@@ -2,7 +2,10 @@
 //!
 //! scrcpy 的投屏窗口是它自己的 SDL 窗口，本应用无法往里加控件。做法是为每条带窗口的会话
 //! 另开一个无边框小窗口（控制条），贴在投屏窗口正下方并跟随它移动（Windows，见 `win`）。
-//! 控制条提供「返回 / 主页 / 任务」三个导航键和一个手柄模式开关。
+//! 控制条提供「返回 / 主页 / 任务」三个导航键、一个电源键和一个手柄模式开关。
+//!
+//! 电源键发的是 `KEYCODE_POWER`：设备黑屏（息屏或被 `--turn-screen-off` 关掉）后，其余按键
+//! 都送不进去，只有它能把屏幕重新点亮。代价是它同时也是熄屏键 —— 屏幕已亮时点它会熄屏。
 //!
 //! 手柄模式开启后，投屏窗口（或它的控制条）在前台时，按下已映射的键盘按键会被拦下，
 //! 改为对设备发送对应的 Android 手柄按键事件（`input gamepad keyevent`）。
@@ -36,6 +39,8 @@ pub const EVENT_OPEN_GAMEPAD_SETTINGS: &str = "open-gamepad-settings";
 const KEY_HOME: u32 = 3;
 const KEY_BACK: u32 = 4;
 const KEY_APP_SWITCH: u32 = 187;
+/// 电源键：唤醒黑屏的设备；亮屏状态下点它则会熄屏。
+const KEY_POWER: u32 = 26;
 const SEND_TIMEOUT: Duration = Duration::from_secs(10);
 
 /// 手柄按钮：`(按钮 id, Android 键值, 默认键盘按键)`。
@@ -407,13 +412,14 @@ pub(crate) fn emit_gamepad_changed(app: &AppHandle, device_id: String, on: bool)
     let _ = app.emit(EVENT_GAMEPAD_CHANGED, GamepadChanged { device_id, on });
 }
 
-/// 导航键：`back` / `home` / `recents`。
+/// 导航键：`back` / `home` / `recents`；另有电源键 `power`（点亮黑屏的设备）。
 #[tauri::command]
 pub fn send_nav_key(device_id: String, key: String) -> Result<(), UserError> {
     let code = match key.as_str() {
         "back" => KEY_BACK,
         "home" => KEY_HOME,
         "recents" => KEY_APP_SWITCH,
+        "power" => KEY_POWER,
         _ => return Err(UserError::new(codes::CONTROL_MAP_INVALID).with_detail(key)),
     };
     push_job(&device_id, code, false);

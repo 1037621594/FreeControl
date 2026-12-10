@@ -1,6 +1,6 @@
 <script lang="ts">
   // 投屏控制条：贴在 scrcpy 窗口下方的独立小窗口（由后端按会话创建与定位）。
-  // 三个导航键直接经 adb 发到设备；手柄键开关切换该设备的键盘 → 手柄映射。
+  // 三个导航键与电源键直接经 adb 发到设备；手柄键开关切换该设备的键盘 → 手柄映射。
   import { onMount } from 'svelte';
   import { listen } from '@tauri-apps/api/event';
   import {
@@ -13,12 +13,12 @@
   } from '../lib/api';
   import { t } from '../lib/i18n';
   import type { BarContext, GamepadChanged } from '../lib/types';
-  import { ChevronLeft, Circle, Square, Gamepad2, Settings2 } from 'lucide-svelte';
+  import { ChevronLeft, Circle, Square, Power, Gamepad2, Settings2 } from 'lucide-svelte';
 
   let ctx: BarContext | null = null;
   let on = false;
 
-  async function nav(key: 'back' | 'home' | 'recents'): Promise<void> {
+  async function nav(key: 'back' | 'home' | 'recents' | 'power'): Promise<void> {
     if (!ctx) return;
     try {
       await sendNavKey(ctx.deviceId, key);
@@ -78,6 +78,9 @@
   </button>
   <button class="cb-btn" type="button" title={$t('bar.recents')} aria-label={$t('bar.recents')} on:click={() => nav('recents')}>
     <Square />
+  </button>
+  <button class="cb-btn" type="button" title={$t('bar.power')} aria-label={$t('bar.power')} on:click={() => nav('power')}>
+    <Power />
   </button>
   <span class="cb-sep" aria-hidden="true"></span>
   <button

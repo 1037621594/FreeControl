@@ -535,6 +535,7 @@ export const en: Record<MessageKey, string> = {
   "bar.back": "Back",
   "bar.home": "Home",
   "bar.recents": "Recents",
+  "bar.power": "Power: turns the screen on when the device is dark; turns it off when it is already on",
   "bar.gamepadOn": "Gamepad mode is on. Click to turn it off",
   "bar.gamepadOff": "Turn on gamepad mode (keyboard keys map to gamepad buttons)",
   "bar.settings": "Gamepad key settings",
@@ -543,7 +544,7 @@ export const en: Record<MessageKey, string> = {
   "gamepad.bar.helpTitle": "Control bar",
   "gamepad.bar.helpLabel": "About the control bar",
   "gamepad.bar.help":
-    "Shows Back, Home and Recents buttons and a gamepad mode switch below each mirror window. Turn this off to hide it",
+    "Shows Back, Home, Recents and Power buttons and a gamepad mode switch below each mirror window. Turn this off to hide it",
   "gamepad.map.label": "Gamepad keys",
   "gamepad.map.helpTitle": "Gamepad keys",
   "gamepad.map.helpLabel": "About gamepad keys",

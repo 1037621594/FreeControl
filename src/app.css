@@ -4323,7 +4323,8 @@ input.dev-cid-input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
+  /* 四个按键 + 分隔线 + 手柄开关 + 设置，合计约 305 逻辑像素，在控制条最小宽度（320）内排得下。 */
+  width: 40px;
   height: 30px;
   padding: 0;
   border: 1px solid transparent;

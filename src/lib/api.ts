@@ -211,9 +211,11 @@ export const getGamepadModes = (): Promise<string[]> => invoke('get_gamepad_mode
 export const getControlSupport = (): Promise<boolean> => invoke('get_control_support');
 export const setGamepadMode = (deviceId: string, on: boolean): Promise<void> =>
   invoke('set_gamepad_mode', { deviceId, on });
-/** 导航键：`back` / `home` / `recents`。 */
-export const sendNavKey = (deviceId: string, key: 'back' | 'home' | 'recents'): Promise<void> =>
-  invoke('send_nav_key', { deviceId, key });
+/** 导航键：`back` / `home` / `recents`；`power` 是电源键：黑屏时点亮设备，亮屏时点击会熄屏。 */
+export const sendNavKey = (
+  deviceId: string,
+  key: 'back' | 'home' | 'recents' | 'power',
+): Promise<void> => invoke('send_nav_key', { deviceId, key });
 /** 把主窗口带到前台并切到手柄键位设置。 */
 export const openGamepadSettings = (): Promise<void> => invoke('open_gamepad_settings');
 /** 保存完整的手柄键位；校验失败（不支持的键 / 重复）会抛出。 */

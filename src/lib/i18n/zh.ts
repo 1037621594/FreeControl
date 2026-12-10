@@ -511,6 +511,7 @@ export const zh = {
   'bar.back': '返回',
   'bar.home': '主页',
   'bar.recents': '任务',
+  'bar.power': '电源键：设备黑屏时点亮屏幕；屏幕已亮时点击会熄屏',
   'bar.gamepadOn': '手柄模式已开启，点击关闭',
   'bar.gamepadOff': '开启手柄模式（键盘按键映射为手柄按钮）',
   'bar.settings': '手柄键位设置',
@@ -519,7 +520,7 @@ export const zh = {
   'gamepad.bar.helpTitle': '控制条',
   'gamepad.bar.helpLabel': '控制条说明',
   'gamepad.bar.help':
-    '在每个投屏窗口下方显示返回、主页、任务三个按键和手柄模式开关。关闭后不再显示',
+    '在每个投屏窗口下方显示返回、主页、任务、电源键和手柄模式开关。关闭后不再显示',
   'gamepad.map.label': '手柄键位',
   'gamepad.map.helpTitle': '手柄键位',
   'gamepad.map.helpLabel': '手柄键位说明',
